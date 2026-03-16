@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo - Login y Perfil</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section id="loginSection" class="min-h-screen flex items-center justify-center bg-soft-pink">
+      <div class="bg-soft-pink w-full max-w-md text-center p-8">
+        <div class="text-black text-5xl mb-6">🔐</div>
+
+        <form id="loginForm" class="space-y-4">
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="Usuario"
+            class="w-full p-3 border border-gray-300 rounded bg-transparent text-black"
+            required
+          />
+
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Contraseña"
+            class="w-full p-3 border border-gray-300 rounded bg-transparent text-black"
+            required
+          />
+
+          <button
+            type="submit"
+            class="w-full bg-gray-200 text-black font-semibold py-3 rounded"
+          >
+            INICIAR SESIÓN
+          </button>
+
+          <p class="text-black text-sm mt-2">¿Olvidaste tu contraseña?</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="profileSection" class="min-h-screen flex items-center justify-center bg-soft-pink p-6" style="display: none;">
+      <div class="bg-white w-full max-w-4xl rounded-lg shadow border border-gray-300 p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center">
+            <img
+              id="profileAvatar"
+              src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23e5e7eb'/%3E%3Cpath%20d='M50%2032a18%2018%200%201%200%200%2036%2018%2018%200%200%200%200-36zm0%2056c-14%200-26%207-26%2014v4h52v-4c0-7-12-14-26-14z'%20fill='%239ca3af'/%3E%3C/svg%3E"
+              class="w-16 h-16 rounded-full mr-4"
+              alt="Avatar"
+            />
+
+            <div>
+              <h2 id="profileName" class="font-semibold text-lg">Melanie Ramos</h2>
+              <p id="profileEmail" class="text-gray-500 text-sm">melanieramos@gmail.com</p>
+            </div>
+          </div>
+
+          <button id="logoutBtn" class="text-indigo-700 font-semibold">Cerrar sesión</button>
+        </div>
+
+        <form id="profileForm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label>Nombres</label>
+              <input
+                id="profileFirstName"
+                type="text"
+                placeholder="Nombres"
+                class="w-full p-3 border border-gray-300 rounded"
+              />
+            </div>
+
+            <div>
+              <label>Apellidos</label>
+              <input
+                id="profileLastName"
+                type="text"
+                placeholder="Apellidos"
+                class="w-full p-3 border border-gray-300 rounded"
+              />
+            </div>
+
+            <div>
+              <label>Número de teléfono</label>
+              <input
+                id="profilePhone"
+                type="text"
+                placeholder="Teléfono"
+                class="w-full p-3 border border-gray-300 rounded"
+              />
+            </div>
+
+            <div>
+              <label>Correo electrónico</label>
+              <input
+                id="profileEmailField"
+                type="email"
+                placeholder="Email"
+                class="w-full p-3 border border-gray-300 rounded"
+              />
+            </div>
+
+            <div>
+              <label>Número de identidad</label>
+              <input
+                id="profileId"
+                type="text"
+                placeholder="Identidad"
+                class="w-full p-3 border border-gray-300 rounded"
+              />
+            </div>
+
+            <div>
+              <label>Fecha de nacimiento</label>
+              <input
+                id="profileDob"
+                type="date"
+                class="w-full p-3 border border-gray-300 rounded"
+              />
+            </div>
+          </div>
+
+          <div class="mt-6 text-right">
+            <button
+              type="submit"
+              class="bg-blue-500 text-black px-6 py-2 rounded"
+            >
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const profileSection = document.getElementById('profileSection');
+    const loginSection = document.getElementById('loginSection');
+    const profileEmail = document.getElementById('profileEmail');
+    const profileEmailField = document.getElementById('profileEmailField');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (!email || !password) {
+        alert('Por favor completa usuario y contraseña.');
+        return;
+      }
+
+      // Simular inicio de sesión exitoso
+      profileEmail.textContent = email;
+      profileEmailField.value = email;
+
+      loginSection.style.display = 'none';
+      profileSection.style.display = 'flex';
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      loginSection.style.display = 'flex';
+      profileSection.style.display = 'none';
+      loginForm.reset();
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      alert('Perfil guardado (simulado).');
+    });
+  </script>
+</body>
+</html>
